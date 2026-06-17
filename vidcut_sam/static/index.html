@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VidCut-SAM</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="workbench">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">interactive video segmentation</p>
+          <h1>VidCut-SAM</h1>
+        </div>
+        <div class="status-strip" aria-live="polite">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Idle</span>
+        </div>
+      </header>
+
+      <section class="layout">
+        <aside class="panel control-panel" aria-label="Project controls">
+          <label class="field">
+            <span>Video</span>
+            <input id="videoInput" type="file" accept="video/*" />
+          </label>
+          <button id="uploadBtn" class="button primary" type="button">Upload</button>
+
+          <div class="divider"></div>
+
+          <label class="field">
+            <span>Object label</span>
+            <input id="labelInput" type="text" value="target" />
+          </label>
+          <label class="field compact-field">
+            <span>Tolerance</span>
+            <input id="toleranceInput" type="number" min="0" max="96" value="18" />
+          </label>
+          <button id="promptBtn" class="button" type="button" disabled>Create object</button>
+          <button id="correctBtn" class="button" type="button" disabled>Apply correction</button>
+          <button id="propagateBtn" class="button" type="button" disabled>Propagate</button>
+
+          <div class="divider"></div>
+
+          <button id="exportBtn" class="button" type="button" disabled>Export</button>
+          <pre id="artifactOutput" class="artifact-output"></pre>
+        </aside>
+
+        <section class="stage" aria-label="Video frame editor">
+          <div class="stage-header">
+            <div>
+              <p class="eyebrow">frame</p>
+              <h2 id="frameTitle">No project</h2>
+            </div>
+            <output id="pointerOutput" class="pointer-output">x -, y -</output>
+          </div>
+          <div id="mediaFrame" class="media-frame">
+            <img id="frameImage" alt="" />
+            <img id="maskImage" alt="" />
+            <div id="emptyState" class="empty-state">Upload video</div>
+          </div>
+          <div id="timeline" class="timeline" aria-label="Timeline"></div>
+        </section>
+
+        <aside class="panel review-panel" aria-label="Objects and drift">
+          <div class="panel-heading">
+            <p class="eyebrow">objects</p>
+            <h2>Tracks</h2>
+          </div>
+          <div id="objectList" class="object-list"></div>
+
+          <div class="divider"></div>
+
+          <div class="panel-heading">
+            <p class="eyebrow">drift</p>
+            <h2>Signals</h2>
+          </div>
+          <div id="driftList" class="drift-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
